@@ -2,7 +2,13 @@
 
 ## StrayBone/StrayAvatar リリース
 
-事前にビルドを行い、配布用パッケージを更新しておく。
+### ビルド・バージョン設定
+- `StrayBone` は事前にビルドが必要。
+- `packages.json` の内容 (特に**バージョン**) は更新しておく。
+  - `path\to\StrayBone\Distribution\StrayBone\packages.json`
+  - `path\to\StrayAvatar\editor\StrexExporter\packages.json`
+  - `path\to\StrayAvatar\editor\StrexExporter.VRChat\packages.json`
+  - `path\to\StrayAvatar\editor\StrexExporter.Vrm\packages.json`
 
 ### リリース用zipの作成
 
