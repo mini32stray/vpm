@@ -3,5 +3,88 @@
   "id": "io.github.mini32stray.vpm",
   "url": "https://mini32stray.github.io/vpm/index.json",
   "author": "mini32stray",
-  "packages": {}
+  "packages": {
+    "io.github.mini32stray.straybone": {
+      "versions": {
+        "0.1.0": {
+          "name": "io.github.mini32stray.straybone",
+          "displayName": "StrayBone",
+          "description": "Avatar bone dynamics, colliders and constraints for Unity on Windows x64.",
+          "version": "0.1.0",
+          "unity": "2022.3",
+          "author": {
+            "name": "mini32stray",
+            "email": ""
+          },
+          "url": "https://github.com/mini32stray/vpm/releases/download/straybone-v0.1.0/io.github.mini32stray.straybone-0.1.0.zip",
+          "zipSHA256": "A4C7E36C0241682AA699284734887288023A550844C91DBD33060058F7A288C2"
+        }
+      }
+    },
+    "io.github.mini32stray.strex-exporter": {
+      "versions": {
+        "0.2.0": {
+          "name": "io.github.mini32stray.strex-exporter",
+          "displayName": "StrayAvatar StrEx Exporter - Common",
+          "description": "Shared avatar settings, diagnostics, comparison and StrEx dynamics loader.",
+          "version": "0.2.0",
+          "unity": "2022.3",
+          "author": {
+            "name": "mini32stray",
+            "email": ""
+          },
+          "vpmDependencies": {
+            "io.github.mini32stray.straybone": ">=0.1.0 <0.2.0"
+          },
+          "dependencies": {
+            "com.unity.nuget.newtonsoft-json": "3.2.1"
+          },
+          "url": "https://github.com/mini32stray/vpm/releases/download/strex-exporter-v0.2.0/io.github.mini32stray.strex-exporter-0.2.0.zip",
+          "zipSHA256": "F47B7AB86742A2106BFA3AB34C8B1AE80B281AC97356D7BC6C00E1EBC50BFA53"
+        }
+      }
+    },
+    "io.github.mini32stray.strex-exporter.vrchat": {
+      "versions": {
+        "0.2.0": {
+          "name": "io.github.mini32stray.strex-exporter.vrchat",
+          "displayName": "StrayAvatar StrEx Exporter - VRChat",
+          "description": "Generates an intermediate avatar from a VRChat avatar through NDMF.",
+          "version": "0.2.0",
+          "unity": "2022.3",
+          "author": {
+            "name": "mini32stray",
+            "email": ""
+          },
+          "vpmDependencies": {
+            "io.github.mini32stray.strex-exporter": "0.2.0",
+            "com.vrchat.avatars": ">=3.10.5 <4.0.0",
+            "nadena.dev.ndmf": ">=1.14.8 <2.0.0"
+          },
+          "url": "https://github.com/mini32stray/vpm/releases/download/strex-exporter-v0.2.0/io.github.mini32stray.strex-exporter.vrchat-0.2.0.zip",
+          "zipSHA256": "53D1083CFB158360DFCC0EF9471F74452893F99C6FFC106B565834CFBD64BCA8"
+        }
+      }
+    },
+    "io.github.mini32stray.strex-exporter.vrm": {
+      "versions": {
+        "0.2.0": {
+          "name": "io.github.mini32stray.strex-exporter.vrm",
+          "displayName": "StrayAvatar StrEx Exporter - VRM 0.x",
+          "description": "Exports and reloads VRM 0.x and StrEx from an intermediate avatar. Install UniVRM (VRM 0.x) first.",
+          "version": "0.2.0",
+          "unity": "2022.3",
+          "author": {
+            "name": "mini32stray",
+            "email": ""
+          },
+          "vpmDependencies": {
+            "io.github.mini32stray.strex-exporter": "0.2.0"
+          },
+          "url": "https://github.com/mini32stray/vpm/releases/download/strex-exporter-v0.2.0/io.github.mini32stray.strex-exporter.vrm-0.2.0.zip",
+          "zipSHA256": "70E5619BBA787D21AE3C233E2DFDE27F7B91D4DCCD3D93719F97D16A262D48AF"
+        }
+      }
+    }
+  }
 }
