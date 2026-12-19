@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mini32stray · VPM Repository</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #192936; background: #f6f8f8; }
+    body { max-width: 47rem; margin: 0 auto; padding: 9vh 5vw; }
+    header, nav, .url, .add { display: flex; align-items: center; gap: 1rem; }
+    header { justify-content: space-between; flex-wrap: wrap; }
+    a { color: #12655c; text-underline-offset: .25em; }
+    header strong { display: flex; align-items: center; gap: .55rem; letter-spacing: -.025em; font-size: 1.15rem; }
+    h1 { margin: 3.5rem 0 1.3rem; font-size: clamp(2rem, 7vw, 3.4rem); letter-spacing: -.05em; line-height: 1.15; }
+    h2 { margin: 3rem 0 .8rem; font-size: 1.3rem; }
+    button, .add { border: 0; border-radius: .5rem; font: 600 1rem system-ui; cursor: pointer; }
+    .add { width: fit-content; background: #11685d; color: white; padding: .85rem 1.25rem; text-decoration: none; gap: .6rem; }
+    .add:hover { background: #0a5148; }
+    .url { margin-top: 1rem; border: 1px solid #ced9d9; background: white; padding: .5rem; border-radius: .65rem; }
+    input { min-width: 0; flex: 1; border: 0; padding: .4rem; color: inherit; font: .9rem monospace; }
+    button { background: #e3f1ed; color: #12594f; padding: .55rem .8rem; }
+    button:hover { background: #d2e9e2; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: .9rem .2rem; border-bottom: 1px solid #d5dfdf; }
+    th { font-size: .85rem; color: #50636f; }
+    th:last-child, td:nth-child(2) { text-align: right; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>
+      <svg width="28" height="30" viewBox="0 0 28 30" fill="none" stroke="#11685d" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 8 14 2l12 6-12 6z" fill="#b4e3d7"/>
+        <path d="m2 15 12 6 12-6M2 22l12 6 12-6"/>
+      </svg>
+      mini32stray
+    </strong>
+    <nav>
+      <a href="https://github.com/mini32stray">mini32stray</a>
+    </nav>
+  </header>
+  <main>
+    <h1>VPM Repository</h1>
+    <a class="add" href="vcc://vpm/addRepo?url=https%3A%2F%2Fmini32stray.github.io%2Fvpm%2Findex.json"><span aria-hidden="true">＋</span> Add to VCC</a>
+    <div class="url">
+      <input aria-label="Repository URL" readonly value="https://mini32stray.github.io/vpm/index.json">
+      <button type="button" aria-live="polite">Copy</button>
+    </div>
+    <h2>Packages</h2>
+    <table>
+      <thead><tr><th>Package</th><th>Latest version</th></tr></thead>
+      <tbody><tr><td colspan="2">Loading…</td></tr></tbody>
+    </table>
+  </main>
+  <script>
+    const url = document.querySelector('input');
+    const copy = document.querySelector('button');
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(url.value);
+        copy.textContent = 'Copied';
+      } catch {
+        url.select();
+        copy.textContent = 'Ctrl+C';
+      }
+      setTimeout(() => { copy.textContent = 'Copy'; }, 1800);
+    };
+
+    const body = document.querySelector('tbody');
+    async function loadPackages() {
+      const response = await fetch('./index.json');
+      if (!response.ok) { throw new Error(response.status); }
+      const index = await response.json();
+      const rows = [];
+      for (const { versions } of Object.values(index.packages)) {
+        const latest = Object.keys(versions).sort((a, b) => b.localeCompare(a, 'en', { numeric: true }))[0];
+        if (!latest) { continue; }
+        const row = document.createElement('tr');
+        row.insertCell().textContent = versions[latest].displayName;
+        row.insertCell().textContent = latest;
+        rows.push(row);
+      }
+      if (rows.length) {
+        body.replaceChildren(...rows);
+      } else {
+        body.querySelector('td').textContent = 'No packages published yet.';
+      }
+    }
+    loadPackages().catch(() => {
+      body.querySelector('td').textContent = 'Could not load index.json.';
+    });
+  </script>
+</body>
+</html>
