@@ -32,7 +32,7 @@ ZIP ファイルはこのリポジトリ直下に作成される。
 
 コミットしてローカルでタグを打ち、 **タグだけ** 先にpushする。
 ```
-git commit docs/index.json
+git commit
 git tag straybone-v0.0.0
 git push origin straybone-v0.0.0
 ```
